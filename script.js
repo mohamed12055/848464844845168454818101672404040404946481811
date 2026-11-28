@@ -1,0 +1,6 @@
+const particleBox=document.getElementById('particles');
+if(particleBox){for(let i=0;i<32;i++){let h=document.createElement('span');h.className='heart';h.textContent=['❤','♡','♥','💗'][i%4];h.style.left=Math.random()*100+'%';h.style.animationDuration=(8+Math.random()*13)+'s';h.style.animationDelay=(-Math.random()*18)+'s';h.style.fontSize=(13+Math.random()*27)+'px';particleBox.appendChild(h)}}
+function toast(t){let e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
+function burst(){for(let i=0;i<42;i++){let s=document.createElement('span');s.className='spark';s.textContent=['💗','💖','✨','💕','🌸','💘'][i%6];s.style.left='50%';s.style.top='48%';s.style.setProperty('--x',(Math.random()*window.innerWidth-window.innerWidth/2)+'px');s.style.setProperty('--y',(Math.random()*window.innerHeight-window.innerHeight/2)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1550)}}
+function reveal(id){let e=document.getElementById(id);if(!e)return;e.classList.toggle('show');if(e.classList.contains('show'))burst()}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{let p=document.querySelector('.page');if(p)p.classList.add('ready')},50)});
